@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rádio Vende+ - Sistema 100% Automático</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* DESIGN MODERNO E COMPACTO */
+        :root {
+            --primary: #0066ff;
+            --primary-dark: #0052d4;
+            --secondary: #7b61ff;
+            --accent: #00d4ff;
+            --gradient: linear-gradient(135deg, #0066ff, #7b61ff);
+            --dark-bg: #0a0a14;
+            --darker-bg: #080811;
+            --card-bg: rgba(20, 20, 35, 0.9);
+            --text: #ffffff;
+            --text-light: #e0e0ff;
+            --text-muted: #8a8ab5;
+            --success: #00ff9d;
+            --warning: #ffcc00;
+            --danger: #ff4757;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            touch-action: manipulation;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+            color: var(--text);
+            line-height: 1.4;
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* HEADER COMPACTO */
+        header {
+            background: rgba(10, 10, 20, 0.95);
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(0, 102, 255, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo-icon {
+            font-size: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #0066ff, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* STATS COMPACTAS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 102, 255, 0.2);
+        }
+        
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #00d4ff;
+        }
+        
+        .stat-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 0.2rem;
+        }
+        
+        /* LAYOUT PRINCIPAL */
+        .dashboard {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem 0 2rem 0;
+        }
+        
+        /* CARDS COMPACTOS */
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 1.2rem;
+            border: 1px solid rgba(0, 102, 255, 0.2);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: white;
+        }
+        
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            flex: 1;
+        }
+        
+        /* PLAYER COMPACTO */
+        .track-info {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+        
+        .track-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .track-artist {
+            font-size: 0.9rem;
+            color: var(--accent);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* CONTROLES COMPACTOS */
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+        
+        .btn {
+            background: rgba(0, 102, 255, 0.2);
+            border: 1px solid rgba(0, 102, 255, 0.4);
+            color: var(--text);
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            min-height: 45px;
+            min-width: 45px;
+            font-size: 1rem;
+            touch-action: manipulation;
+            user-select: none;
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+            background: rgba(0, 102, 255, 0.3);
+        }
+        
+        .btn-play {
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            background: var(--gradient);
+            border: none;
+            color: white;
+        }
+        
+        .btn-play:active {
+            transform: scale(0.92);
+        }
+        
+        /* BARRA DE PROGRESSO */
+        .progress-container {
+            margin: 1rem 0;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            cursor: pointer;
+            touch-action: none;
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--gradient);
+            width: 0%;
+            border-radius: 3px;
+            transition: width 0.1s;
+        }
+        
+        .time {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+        
+        /* MODOS COMPACTOS - BOTÕES CLAROS QUANDO NÃO ATIVOS */
+        .modes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .mode-btn {
+            padding: 0.7rem 0.3rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-align: center;
+            transition: all 0.2s;
+            color: var(--text-light);
+            touch-action: manipulation;
+            user-select: none;
+        }
+        
+        .mode-btn:active {
+            transform: scale(0.97);
+        }
+        
+        .mode-btn.active {
+            background: var(--gradient);
+            border-color: transparent;
+            color: white;
+            font-weight: 600;
+        }
+        
+        /* ANÚNCIOS COMPACTOS */
+        .ad-timer-container {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+        
+        .ad-timer-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        
+        .ad-timer {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #00ff9d;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+        }
+        
+        .ad-status {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+        
+        .ad-controls {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        
+        .btn-ad {
+            background: rgba(0, 102, 255, 0.2);
+            border: 1px solid rgba(0, 102, 255, 0.4);
+            color: var(--text);
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+            touch-action: manipulation;
+            user-select: none;
+        }
+        
+        .btn-ad:active {
+            transform: scale(0.97);
+            background: rgba(0, 102, 255, 0.3);
+        }
+        
+        /* PLAYLIST COMPACTA */
+        .playlist-container {
+            max-height: 250px;
+            overflow-y: auto;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .playlist-item {
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: all 0.2s;
+            touch-action: manipulation;
+            user-select: none;
+        }
+        
+        .playlist-item:active {
+            background: rgba(0, 102, 255, 0.15);
+            transform: scale(0.99);
+        }
+        
+        .playlist-item.active {
+            background: rgba(0, 102, 255, 0.15);
+            border-left: 3px solid #0066ff;
+        }
+        
+        .track-number {
+            width: 28px;
+            height: 28px;
+            background: rgba(0, 102, 255, 0.2);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #0066ff;
+        }
+        
+        .playlist-item.active .track-number {
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .track-details {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .track-name {
+            font-size: 0.95rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 0.2rem;
+        }
+        
+        .track-artist-small {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* NOTIFICAÇÃO COMPACTA */
+        .notification {
+            position: fixed;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(20, 20, 35, 0.95);
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 10px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            max-width: 90%;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+            pointer-events: none;
+        }
+        
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        /* FOOTER COMPACTO */
+        footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+        
+        /* MENSAGEM DE INTERAÇÃO */
+        .interaction-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 20, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            backdrop-filter: blur(10px);
+            transition: opacity 0.5s;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .interaction-message.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .interaction-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .interaction-text {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+        
+        .interaction-subtext {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            max-width: 300px;
+        }
+        
+        /* RESPONSIVIDADE */
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            h1 {
+                font-size: 1.2rem;
+            }
+            
+            .subtitle {
+                font-size: 0.75rem;
+            }
+            
+            .card {
+                padding: 1rem;
+            }
+            
+            .track-title {
+                font-size: 1.1rem;
+            }
+            
+            .track-artist {
+                font-size: 0.85rem;
+            }
+            
+            .btn-play {
+                width: 55px;
+                height: 55px;
+                font-size: 1.3rem;
+            }
+            
+            .ad-timer {
+                font-size: 1.8rem;
+            }
+            
+            .playlist-container {
+                max-height: 220px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+            }
+            
+            .stat-item {
+                padding: 0.5rem 0.3rem;
+            }
+            
+            .stat-value {
+                font-size: 1rem;
+            }
+            
+            .stat-label {
+                font-size: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- MENSAGEM DE INTERAÇÃO (para mobile) -->
+    <div class="interaction-message" id="interaction-message">
+        <i class="fas fa-hand-pointer interaction-icon"></i>
+        <div class="interaction-text">Toque para iniciar a rádio</div>
+        <div class="interaction-subtext">O sistema automático será ativado após sua interação</div>
+    </div>
+    
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-broadcast-tower logo-icon"></i>
+                <h1>Rádio Vende+</h1>
+            </div>
+            <p class="subtitle">Sistema 100% Automático • Toque para iniciar</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="total-musics">0</div>
+                    <div class="stat-label">Músicas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="total-ads">0</div>
+                    <div class="stat-label">Anúncios</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="interval-display">1:00</div>
+                    <div class="stat-label">Intervalo</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="system-status">OFF</div>
+                    <div class="stat-label">Status</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="dashboard">
+            <!-- PLAYER DE MÚSICA -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h2 class="card-title">Player de Música</h2>
+                    <div style="font-size: 0.9rem; color: var(--text-muted);">
+                        <span id="current-track">0</span>/<span id="total-tracks">0</span>
+                    </div>
+                </div>
+                
+                <div class="track-info">
+                    <div class="track-title" id="track-title">Rádio Vende+ - Sistema Automático</div>
+                    <div class="track-artist" id="track-artist">Toque em qualquer lugar para iniciar</div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    <div class="time">
+                        <span id="current-time">0:00</span>
+                        <span id="total-time">0:00</span>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn" id="prev-btn" title="Anterior">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="btn btn-play" id="play-btn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="btn" id="next-btn" title="Próxima">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                </div>
+                
+                <div class="modes">
+                    <button class="mode-btn active" id="mode-normal">Normal</button>
+                    <button class="mode-btn" id="mode-shuffle">Aleatório</button>
+                    <button class="mode-btn" id="mode-repeat">Repetir</button>
+                </div>
+            </div>
+            
+            <!-- SISTEMA DE ANÚNCIOS -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-ad"></i>
+                    </div>
+                    <h2 class="card-title">Anúncios Automáticos</h2>
+                </div>
+                
+                <div class="ad-timer-container">
+                    <div class="ad-timer-label">Próximo anúncio em:</div>
+                    <div class="ad-timer" id="ad-timer">1:00</div>
+                    <div class="ad-status" id="ad-status">Aguardando</div>
+                    
+                    <div class="ad-controls">
+                        <button class="btn-ad" id="test-ad-btn">
+                            <i class="fas fa-play-circle"></i> Testar Anúncio
+                        </button>
+                        <button class="btn-ad" id="skip-ad-btn" style="display: none;">
+                            <i class="fas fa-forward"></i> Pular Anúncio
+                        </button>
+                        <button class="btn-ad" id="toggle-ads-btn">
+                            <i class="fas fa-toggle-on"></i> Anúncios ON
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PLAYLIST -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-list"></i>
+                    </div>
+                    <h2 class="card-title">Playlist</h2>
+                    <div style="font-size: 0.9rem; color: var(--text-muted);">
+                        <span id="playlist-count">0</span> faixas
+                    </div>
+                </div>
+                
+                <div class="playlist-container" id="playlist">
+                    <!-- Playlist será carregada aqui -->
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Rádio Vende+ &copy; 2025 - Sistema Automático de Transmissão</p>
+            <div class="contact-info">
+                <i class="fas fa-phone-alt"></i>
+                <span>12 98846-1978</span>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- NOTIFICAÇÃO -->
+    <div class="notification" id="notification">
+        <i class="fas fa-broadcast-tower"></i>
+        <span id="notification-text">Toque para iniciar a rádio</span>
+    </div>
+    
+    <!-- PLAYERS DE ÁUDIO -->
+    <audio id="music-player" preload="auto"></audio>
+    <audio id="ad-player" preload="auto"></audio>
+
+    <script>
+        // ============================================
+        // CONFIGURAÇÃO DO SISTEMA - 100% AUTOMÁTICO
+        // ============================================
+        
+        // ADICIONE SUAS MÚSICAS AQUI
+        const musicTracks = [
+            {
+                id: 1,
+                title: "Gnarls Barkley - Crazy",
+                artist: "Gnarls Barkley",
+                src: "Miley_Cyrus_Flowers_muzzik (1).m4a",
+                duration: "4:20"
+            },
+            {
+                id: 2,
+                title: "Pela Última Vez",
+                artist: "Grupo Menos Mais",
+                src: "Grupo_Menos_Mais_NATTAN_Pela_ltima_Vez_muzzik.m4a",
+                duration: "4:00"
+            },
+            {
+                id: 3,
+                title: "DON WEST - Send It Back",
+                artist: "DON WEST",
+                src: "DON_WEST_Send_It_Back_muzzik.m4a",
+                duration: "3:22"
+            },
+            {
+                id: 4,
+                title: "Miley Cyrus - Flowers",
+                artist: "Miley Cyrus",
+                src: "Miley_Cyrus_Flowers_muzzik (1).m4a",
+                duration: "3:23"
+            },
+            {
+                id: 5,
+                title: "VAGABUNDO",
+                artist: "Gusttavo Lima & Luis Fonsi",
+                src: "GUSTTAVO_LIMA_LUIS_FONSI_VAGABUNDO_muzzik.m4a",
+                duration: "2:54"
+            },
+            {
+                id: 6,
+                title: "Felicidade Felicidade",
+                artist: "Seu Jorge",
+                src: "8Felicidade_Felicidade_muzzik.m4a",
+                duration: "3:15"
+            },
+            {
+                id: 7,
+                title: "What'S Up - Non Blondes )",
+                artist: "Harry Styles",
+                src: "WHAT_S_UP_Non_Blondes_Subt_tulos_ingl_s_y_espa_ol_muzzik.m4a",
+                duration: "2:47"
+            },
+            {
+                id: 8,
+                title: "Simply Red - Stars",
+                artist: "simply red",
+                src: "Simply_Red_Stars_muzzik.m4a",
+                duration: "3:24"
+            },
+            {
+                id: 9,
+                title: "I Feel It Coming",
+                artist: "The Weeknd ft Daft Punk",
+                src: "The_Weeknd_I_Feel_It_Coming_ft_Daft_Punk_muzzik.m4a",
+                duration: "3:10"
+            },
+            {
+                id: 10,
+                title: "Tubarôes é Muzzik",
+                artist: "Diego e Victor Hugo",
+                src: "Diego_e_Victor_Hugo_Tubar_es_muzzik.m4a",
+                duration: "4:55"
+            }
+        ];
+        
+        // ANÚNCIOS
+        const advertisements = [
+            {
+                id: 1,
+                title: "Vende+",
+                description: "Promoção da semana",
+                src: "mega (2).mp3",
+                duration: "0:35"
+            },
+            {
+                id: 2,
+                title: "Anúncio Especial",
+                description: "Ofertas especiais",
+                src: "megaon.mp3",
+                duration: "0:28"
+            }
+        ];
+        
+        // CONFIGURAÇÕES - SISTEMA 100% AUTOMÁTICO
+        const CONFIG = {
+            adInterval: 60, // 1 minuto em segundos
+            autoStart: false, // Inicia como false para mobile
+            defaultVolume: 70,
+            shuffleMode: false,
+            repeatMode: false,
+            autoResumeAfterAd: true
+        };
+
+        // ============================================
+        // INICIALIZAÇÃO DO SISTEMA
+        // ============================================
+        
+        // Elementos DOM
+        const musicPlayer = document.getElementById('music-player');
+        const adPlayer = document.getElementById('ad-player');
+        const playBtn = document.getElementById('play-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const progress = document.getElementById('progress');
+        const currentTimeEl = document.getElementById('current-time');
+        const totalTimeEl = document.getElementById('total-time');
+        const trackTitle = document.getElementById('track-title');
+        const trackArtist = document.getElementById('track-artist');
+        const playlistEl = document.getElementById('playlist');
+        const adTimer = document.getElementById('ad-timer');
+        const adStatus = document.getElementById('ad-status');
+        const testAdBtn = document.getElementById('test-ad-btn');
+        const skipAdBtn = document.getElementById('skip-ad-btn');
+        const toggleAdsBtn = document.getElementById('toggle-ads-btn');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notification-text');
+        const currentTrackEl = document.getElementById('current-track');
+        const totalTracksEl = document.getElementById('total-tracks');
+        const totalMusicsEl = document.getElementById('total-musics');
+        const totalAdsEl = document.getElementById('total-ads');
+        const playlistCount = document.getElementById('playlist-count');
+        const modeNormal = document.getElementById('mode-normal');
+        const modeShuffle = document.getElementById('mode-shuffle');
+        const modeRepeat = document.getElementById('mode-repeat');
+        const intervalDisplay = document.getElementById('interval-display');
+        const interactionMessage = document.getElementById('interaction-message');
+        const systemStatus = document.getElementById('system-status');
+
+        // Variáveis de estado
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+        let isAdPlaying = false;
+        let adsEnabled = true; // Agora inicia ativado
+        let shuffleMode = CONFIG.shuffleMode;
+        let repeatMode = CONFIG.repeatMode;
+        let adInterval;
+        let adCountdown = CONFIG.adInterval;
+        let musicPausedTime = 0;
+        let currentAdIndex = 0;
+        let playlist = [...musicTracks];
+        let wasPlayingBeforeAd = true;
+        let userHasInteracted = false;
+        let adTimerInterval;
+
+        // ============================================
+        // FUNÇÕES PRINCIPAIS - CORRIGIDAS PARA ANÚNCIOS AUTOMÁTICOS
+        // ============================================
+
+        function init() {
+            console.log("🎵 Inicializando sistema automático...");
+            
+            // Configurar volume
+            musicPlayer.volume = CONFIG.defaultVolume / 100;
+            adPlayer.volume = CONFIG.defaultVolume / 100;
+            
+            // Atualizar contadores
+            updateCounters();
+            
+            // Carregar primeira música
+            if (playlist.length > 0) {
+                loadTrack(currentTrackIndex);
+            } else {
+                trackTitle.textContent = "Adicione suas músicas";
+                trackArtist.textContent = "Edite o código JavaScript";
+                showNotification("⚠️ Adicione músicas no código");
+            }
+            
+            // Criar playlist
+            createPlaylist();
+            
+            // Configurar eventos
+            setupEventListeners();
+            
+            // Iniciar temporizador de anúncios
+            startAdTimer();
+            
+            // Verificar se é dispositivo móvel
+            if (isMobileDevice()) {
+                showInteractionMessage();
+            } else {
+                // Para desktop, iniciar automaticamente
+                startRadio();
+            }
+        }
+
+        function showInteractionMessage() {
+            interactionMessage.classList.remove('hidden');
+            showNotification("👆 Toque em qualquer lugar para iniciar");
+        }
+
+        function hideInteractionMessage() {
+            interactionMessage.classList.add('hidden');
+        }
+
+        function isMobileDevice() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+
+        function startRadio() {
+            if (!userHasInteracted) {
+                userHasInteracted = true;
+                hideInteractionMessage();
+                
+                // Atualizar status
+                systemStatus.textContent = 'ON';
+                systemStatus.style.color = "#00ff9d";
+                document.querySelector('.subtitle').textContent = 'Sistema 100% Automático • Auto-play ativado';
+                
+                // Iniciar música
+                playMusic();
+                showNotification("▶️ Sistema 100% automático iniciado!");
+            }
+        }
+
+        function updateCounters() {
+            totalMusicsEl.textContent = playlist.length;
+            totalAdsEl.textContent = advertisements.length;
+            totalTracksEl.textContent = playlist.length;
+            currentTrackEl.textContent = currentTrackIndex + 1;
+            playlistCount.textContent = playlist.length;
+            intervalDisplay.textContent = "1:00";
+        }
+
+        function loadTrack(index) {
+            if (playlist.length === 0) return;
+            
+            currentTrackIndex = index;
+            const track = playlist[index];
+            
+            musicPlayer.src = track.src;
+            trackTitle.textContent = track.title;
+            trackArtist.textContent = track.artist;
+            totalTimeEl.textContent = track.duration;
+            
+            updatePlaylistUI();
+            currentTrackEl.textContent = index + 1;
+            
+            // Se estiver tocando e o usuário já interagiu
+            if (isPlaying && userHasInteracted) {
+                musicPlayer.play().catch(e => {
+                    console.log("Erro ao reproduzir:", e);
+                });
+            }
+            
+            progress.style.width = '0%';
+            currentTimeEl.textContent = '0:00';
+        }
+
+        function createPlaylist() {
+            playlistEl.innerHTML = '';
+            
+            if (playlist.length === 0) {
+                playlistEl.innerHTML = `
+                    <div style="text-align: center; padding: 2rem 1rem; color: var(--text-muted);">
+                        <i class="fas fa-music" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                        <p>Adicione músicas no código</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            playlist.forEach((track, index) => {
+                const item = document.createElement('div');
+                item.className = `playlist-item ${index === currentTrackIndex ? 'active' : ''}`;
+                item.innerHTML = `
+                    <div class="track-number">${index + 1}</div>
+                    <div class="track-details">
+                        <div class="track-name">${track.title}</div>
+                        <div class="track-artist-small">${track.artist}</div>
+                    </div>
+                `;
+                
+                // Eventos para mobile e desktop
+                item.addEventListener('click', () => {
+                    if (!userHasInteracted) startRadio();
+                    loadTrack(index);
+                });
+                
+                playlistEl.appendChild(item);
+            });
+        }
+
+        function updatePlaylistUI() {
+            document.querySelectorAll('.playlist-item').forEach((item, index) => {
+                item.classList.toggle('active', index === currentTrackIndex);
+            });
+        }
+
+        function playMusic() {
+            if (playlist.length === 0 || !userHasInteracted) return;
+            
+            musicPlayer.play()
+                .then(() => {
+                    isPlaying = true;
+                    playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                })
+                .catch(error => {
+                    console.error("Erro ao reproduzir:", error);
+                    showNotification("▶️ Toque para iniciar a música");
+                });
+        }
+
+        function pauseMusic() {
+            musicPlayer.pause();
+            isPlaying = false;
+            playBtn.innerHTML = '<i class="fas fa-play"></i>';
+        }
+
+        function togglePlayPause() {
+            if (!userHasInteracted) {
+                startRadio();
+                return;
+            }
+            
+            if (playlist.length === 0) return;
+            
+            if (isAdPlaying) {
+                if (adPlayer.paused) {
+                    adPlayer.play();
+                    playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                } else {
+                    adPlayer.pause();
+                    playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                }
+            } else {
+                if (isPlaying) {
+                    pauseMusic();
+                } else {
+                    playMusic();
+                }
+            }
+        }
+
+        function nextTrack() {
+            if (!userHasInteracted) {
+                startRadio();
+                return;
+            }
+            
+            if (isAdPlaying || playlist.length === 0) return;
+            
+            let nextIndex;
+            
+            if (shuffleMode) {
+                do {
+                    nextIndex = Math.floor(Math.random() * playlist.length);
+                } while (nextIndex === currentTrackIndex && playlist.length > 1);
+            } else {
+                nextIndex = (currentTrackIndex + 1) % playlist.length;
+                
+                if (!repeatMode && nextIndex === 0 && currentTrackIndex === playlist.length - 1) {
+                    currentTrackIndex = 0;
+                    loadTrack(0);
+                    return;
+                }
+            }
+            
+            loadTrack(nextIndex);
+            if (isPlaying) {
+                playMusic();
+            }
+        }
+
+        function prevTrack() {
+            if (!userHasInteracted) {
+                startRadio();
+                return;
+            }
+            
+            if (isAdPlaying || playlist.length === 0) return;
+            
+            let prevIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
+            loadTrack(prevIndex);
+            if (isPlaying) {
+                playMusic();
+            }
+        }
+
+        function updateProgress() {
+            if (musicPlayer.duration && !isAdPlaying) {
+                const progressPercent = (musicPlayer.currentTime / musicPlayer.duration) * 100;
+                progress.style.width = `${progressPercent}%`;
+                
+                currentTimeEl.textContent = formatTime(musicPlayer.currentTime);
+            }
+        }
+
+        function setProgress(e) {
+            if (!userHasInteracted || isAdPlaying || playlist.length === 0) return;
+            
+            const width = this.clientWidth;
+            const clickX = e.offsetX;
+            const duration = musicPlayer.duration;
+            
+            if (duration) {
+                musicPlayer.currentTime = (clickX / width) * duration;
+            }
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        // FUNÇÃO CORRIGIDA: Temporizador de anúncios
+        function startAdTimer() {
+            // Limpar qualquer intervalo existente
+            if (adTimerInterval) {
+                clearInterval(adTimerInterval);
+            }
+            
+            // Resetar contador
+            adCountdown = CONFIG.adInterval;
+            updateAdTimerDisplay();
+            
+            // Iniciar novo intervalo
+            adTimerInterval = setInterval(() => {
+                if (adsEnabled && !isAdPlaying && userHasInteracted) {
+                    adCountdown--;
+                    updateAdTimerDisplay();
+                    
+                    // Se a música está tocando e o contador chegou a zero
+                    if (adCountdown <= 0 && isPlaying && !isAdPlaying) {
+                        playNextAd();
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateAdTimerDisplay() {
+            const minutes = Math.floor(adCountdown / 60);
+            const seconds = adCountdown % 60;
+            adTimer.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            
+            if (adCountdown <= 10) {
+                adTimer.style.color = "#ffcc00";
+            } else if (adCountdown <= 30) {
+                adTimer.style.color = "#ff9900";
+            } else {
+                adTimer.style.color = "#00ff9d";
+            }
+        }
+
+        function playNextAd() {
+            if (!adsEnabled || advertisements.length === 0 || isAdPlaying) return;
+            
+            currentAdIndex = (currentAdIndex + 1) % advertisements.length;
+            playAd(currentAdIndex);
+        }
+
+        function playAd(adIndex) {
+            if (adIndex < 0 || adIndex >= advertisements.length) return;
+            
+            currentAdIndex = adIndex;
+            const ad = advertisements[adIndex];
+            
+            // Guardar estado da música
+            wasPlayingBeforeAd = isPlaying;
+            musicPausedTime = musicPlayer.currentTime;
+            
+            // Pausar música
+            if (isPlaying) {
+                musicPlayer.pause();
+            }
+            
+            // Configurar e tocar anúncio
+            adPlayer.src = ad.src;
+            isAdPlaying = true;
+            
+            adStatus.textContent = `Tocando: ${ad.title}`;
+            skipAdBtn.style.display = "block";
+            playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            
+            showNotification(`🎙️ Anúncio: ${ad.title}`);
+            
+            adPlayer.play()
+                .then(() => {
+                    adPlayer.onended = finishAd;
+                })
+                .catch(error => {
+                    console.error("Erro no anúncio:", error);
+                    finishAd();
+                });
+        }
+
+        function finishAd() {
+            isAdPlaying = false;
+            
+            // Resetar contador do anúncio
+            adCountdown = CONFIG.adInterval;
+            updateAdTimerDisplay();
+            
+            adStatus.textContent = "Aguardando";
+            skipAdBtn.style.display = "none";
+            
+            // Retomar música se estava tocando antes
+            if (playlist.length > 0 && (wasPlayingBeforeAd || CONFIG.autoResumeAfterAd)) {
+                musicPlayer.currentTime = musicPausedTime;
+                
+                if (userHasInteracted) {
+                    musicPlayer.play()
+                        .then(() => {
+                            isPlaying = true;
+                            playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                        })
+                        .catch(error => {
+                            console.error("Erro ao retomar música:", error);
+                        });
+                }
+            }
+        }
+
+        function skipAd() {
+            if (isAdPlaying) {
+                adPlayer.pause();
+                adPlayer.currentTime = 0;
+                finishAd();
+            }
+        }
+
+        function testAd() {
+            if (!userHasInteracted) {
+                startRadio();
+                return;
+            }
+            
+            if (advertisements.length === 0) {
+                showNotification("❌ Nenhum anúncio configurado");
+                return;
+            }
+            
+            playAd(currentAdIndex);
+        }
+
+        function toggleAds() {
+            if (!userHasInteracted) {
+                startRadio();
+                return;
+            }
+            
+            adsEnabled = !adsEnabled;
+            
+            if (adsEnabled) {
+                toggleAdsBtn.innerHTML = '<i class="fas fa-toggle-on"></i> Anúncios ON';
+                toggleAdsBtn.style.background = "rgba(0, 102, 255, 0.2)";
+                startAdTimer(); // Reiniciar temporizador
+                showNotification("✅ Anúncios ativados");
+            } else {
+                toggleAdsBtn.innerHTML = '<i class="fas fa-toggle-off"></i> Anúncios OFF';
+                toggleAdsBtn.style.background = "rgba(255, 255, 255, 0.1)";
+                adTimer.textContent = "OFF";
+                adStatus.textContent = "Desativados";
+                clearInterval(adTimerInterval);
+                showNotification("⛔ Anúncios desativados");
+            }
+        }
+
+        function setNormalMode() {
+            if (!userHasInteracted) {
+                startRadio();
+                return;
+            }
+            
+            shuffleMode = false;
+            repeatMode = false;
+            updateModeButtons();
+            showNotification("↕️ Modo normal ativado");
+        }
+
+        function toggleShuffleMode() {
+            if (!userHasInteracted) {
+                startRadio();
+                return;
+            }
+            
+            shuffleMode = !shuffleMode;
+            if (shuffleMode) repeatMode = false;
+            updateModeButtons();
+            showNotification(shuffleMode ? "🔀 Aleatório ativado" : "↕️ Normal ativado");
+        }
+
+        function toggleRepeatMode() {
+            if (!userHasInteracted) {
+                startRadio();
+                return;
+            }
+            
+            repeatMode = !repeatMode;
+            if (repeatMode) shuffleMode = false;
+            updateModeButtons();
+            showNotification(repeatMode ? "🔁 Repetir ativado" : "🔁 Repetir desativado");
+        }
+
+        function updateModeButtons() {
+            modeNormal.classList.toggle('active', !shuffleMode && !repeatMode);
+            modeShuffle.classList.toggle('active', shuffleMode);
+            modeRepeat.classList.toggle('active', repeatMode);
+        }
+
+        function showNotification(message) {
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2500);
+        }
+
+        function setupEventListeners() {
+            // Evento de interação inicial (para mobile)
+            document.addEventListener('click', function initialInteraction() {
+                if (!userHasInteracted) {
+                    startRadio();
+                }
+            });
+            
+            // Controles do player
+            playBtn.addEventListener('click', togglePlayPause);
+            prevBtn.addEventListener('click', prevTrack);
+            nextBtn.addEventListener('click', nextTrack);
+            
+            // Modos
+            modeNormal.addEventListener('click', setNormalMode);
+            modeShuffle.addEventListener('click', toggleShuffleMode);
+            modeRepeat.addEventListener('click', toggleRepeatMode);
+            
+            // Progresso
+            musicPlayer.addEventListener('timeupdate', updateProgress);
+            musicPlayer.addEventListener('ended', nextTrack);
+            
+            // Progress bar
+            progressBar.addEventListener('click', setProgress);
+            
+            // Anúncios
+            testAdBtn.addEventListener('click', testAd);
+            skipAdBtn.addEventListener('click', skipAd);
+            toggleAdsBtn.addEventListener('click', toggleAds);
+            
+            // Eventos do player de anúncios
+            adPlayer.addEventListener('ended', finishAd);
+        }
+
+        // Inicializar ao carregar
+        window.addEventListener('load', function() {
+            setTimeout(init, 300);
+        });
+    </script>
+</body>
+</html>
